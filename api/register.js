@@ -8,7 +8,7 @@
 //   HUBSPOT_ACCESS_TOKEN              (optional, HubSpot private app token; adds/updates the contact)
 
 const CONTACT = ['call_text', 'email'];
-const AMOUNTS = ['100k', '200k', '300k', '400k', '500k_plus'];
+const AMOUNTS = ['50k', '75k', '100k', '200k', '300k', '400k', '500k_plus'];
 const ACCREDITED = ['yes', 'no', 'unsure'];
 
 const DEFAULT_RECIPIENTS = [
@@ -23,7 +23,7 @@ const SUBJECT = 'The Corum - Investor Registering Interest';
 
 const LABELS = {
   contact_method: { call_text: 'Call/Text', email: 'Email' },
-  investment_amount: { '100k': '$100K', '200k': '$200K', '300k': '$300K', '400k': '$400K', '500k_plus': '$500K+' },
+  investment_amount: { '50k': '$50K', '75k': '$75K', '100k': '$100K', '200k': '$200K', '300k': '$300K', '400k': '$400K', '500k_plus': '$500K+' },
   accredited: { yes: 'Yes', no: 'No', unsure: 'Unsure' }
 };
 

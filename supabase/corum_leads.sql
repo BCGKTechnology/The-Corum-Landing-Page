@@ -8,7 +8,7 @@ create table if not exists public.corum_leads (
   email             text not null check (char_length(email) <= 254),
   phone             text not null check (char_length(phone) <= 40),
   contact_method    text not null check (contact_method in ('call_text', 'email')),
-  investment_amount text not null check (investment_amount in ('75k', '100k', '200k', '300k', '400k', '500k_plus')),
+  investment_amount text not null check (investment_amount in ('50k', '75k', '100k', '200k', '300k', '400k', '500k_plus')),
   accredited        text not null check (accredited in ('yes', 'no', 'unsure')),
   source            text default 'corum-landing-page',
   submitted_at      timestamptz,
