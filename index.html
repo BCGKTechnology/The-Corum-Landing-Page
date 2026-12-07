@@ -222,7 +222,7 @@
       <div class="card" id="access">
         <div class="countdown" id="countdown">
           <div class="cd-num"><span id="daysNum">--</span><small id="daysWord">days left</small></div>
-          <div class="cd-text"><span class="live"><span class="dot"></span>Funding closes</span><b>Monday, Dec. 7, 2026</b></div>
+          <div class="cd-text"><span class="live"><span class="dot"></span>Funding closes</span><b>Thursday, Dec. 31, 2026</b></div>
         </div>
         <p class="reg">506(b) offering for <b>accredited</b> investors and up to<br class="br-desk"> <b>35 non-accredited</b> investors.</p>
         <form id="leadForm" novalidate>
@@ -378,7 +378,7 @@
 <section class="cta">
   <div class="wrap">
     <h3>Don’t miss your spot in The Corum.</h3>
-    <p>Allocations are first come, first served. Funding closes Monday, Dec. 7, 2026.</p>
+    <p>Allocations are first come, first served. Funding closes Thursday, Dec. 31, 2026.</p>
     <a href="#access">Register My Interest</a>
   </div>
 </section>
@@ -397,7 +397,7 @@
 <script>
 // Days remaining until funding closes (hidden once the date passes)
 (function () {
-  var close = new Date(2026, 11, 7, 23, 59, 59);
+  var close = new Date(2026, 11, 31, 23, 59, 59);
   var days = Math.ceil((close - new Date()) / 86400000);
   var box = document.getElementById('countdown');
   if (days > 0) {
