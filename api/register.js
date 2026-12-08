@@ -8,7 +8,7 @@
 //   HUBSPOT_ACCESS_TOKEN              (optional, HubSpot private app token; adds/updates the contact)
 
 const CONTACT = ['call_text', 'email'];
-const AMOUNTS = ['50k', '75k', '100k', '200k', '300k', '400k', '500k_plus'];
+const AMOUNTS = ['100k', '100k_250k', '250k_500k', '500k_plus', 'still_deciding'];
 const ACCREDITED = ['yes', 'no', 'unsure'];
 
 const DEFAULT_RECIPIENTS = [
@@ -23,7 +23,7 @@ const SUBJECT = 'The Corum - Investor Registering Interest';
 
 const LABELS = {
   contact_method: { call_text: 'Call/Text', email: 'Email' },
-  investment_amount: { '50k': '$50K', '75k': '$75K', '100k': '$100K', '200k': '$200K', '300k': '$300K', '400k': '$400K', '500k_plus': '$500K+' },
+  investment_amount: { '100k': '$100K', '100k_250k': '$100K to $250K', '250k_500k': '$250K to $500K', '500k_plus': '$500K+', 'still_deciding': 'Still deciding' },
   accredited: { yes: 'Yes', no: 'No', unsure: 'Unsure' }
 };
 
@@ -81,12 +81,13 @@ async function sendLeadEmail(lead) {
     ['Preferred Contact', esc(LABELS.contact_method[lead.contact_method])],
     ['Able to Invest', esc(LABELS.investment_amount[lead.investment_amount])],
     ['Accredited Investor', esc(LABELS.accredited[lead.accredited])],
+    ['Source', esc(lead.source)],
     ['Submitted', esc(when)]
   ];
   const html =
     '<div style="font-family:Arial,Helvetica,sans-serif;color:#111;max-width:560px">' +
     '<h2 style="margin:0 0 6px;font-size:20px">New investor registration: The Corum</h2>' +
-    '<p style="margin:0 0 16px;color:#4a5462;font-size:14px">Submitted through the Corum landing page.</p>' +
+    '<p style="margin:0 0 16px;color:#4a5462;font-size:14px">Submitted through: ' + esc(lead.source) + '</p>' +
     '<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;width:100%;font-size:15px">' +
     rows.map(function (r, i) {
       return '<tr style="background:' + (i % 2 ? '#ffffff' : '#ebeff4') + '">' +
@@ -104,6 +105,7 @@ async function sendLeadEmail(lead) {
     'Preferred Contact: ' + LABELS.contact_method[lead.contact_method],
     'Able to Invest: ' + LABELS.investment_amount[lead.investment_amount],
     'Accredited Investor: ' + LABELS.accredited[lead.accredited],
+    'Source: ' + lead.source,
     'Submitted: ' + when
   ].join('\n');
 
@@ -124,6 +126,17 @@ function clean(v, max) {
 }
 
 module.exports = async function handler(req, res) {
+  // Allow forms on other websites (e.g. the marketing partner's webinar page) to post here.
+  // CORS_ALLOWED_ORIGINS (optional, comma-separated) limits which sites may; unset allows any.
+  const allowed = (process.env.CORS_ALLOWED_ORIGINS || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+  const origin = req.headers.origin || '';
+  if (!allowed.length) res.setHeader('Access-Control-Allow-Origin', '*');
+  else if (allowed.includes(origin)) { res.setHeader('Access-Control-Allow-Origin', origin); res.setHeader('Vary', 'Origin'); }
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Access-Control-Max-Age', '86400');
+  if (req.method === 'OPTIONS') return res.status(204).end();
+
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'Method not allowed' });
@@ -152,7 +165,8 @@ module.exports = async function handler(req, res) {
     contact_method: clean(body.contact_method, 20),
     investment_amount: clean(body.investment_amount, 20),
     accredited: clean(body.accredited, 10),
-    source: 'corum-landing-page',
+    // Each form can label its leads (letters, numbers, - and _ only); ours is the default.
+    source: clean(body.source, 60).toLowerCase().replace(/[^a-z0-9_-]/g, '') || 'corum-landing-page',
     submitted_at: new Date().toISOString(),
     user_agent: clean(req.headers['user-agent'] || '', 300)
   };
