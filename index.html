@@ -211,7 +211,7 @@
     <div class="facts">
       <div class="tiles">
         <div class="tile"><div class="v">16%</div><div class="l">Target IRR</div></div>
-        <div class="tile"><div class="v">2.5×</div><div class="l">Target Equity Multiple</div></div>
+        <div class="tile"><div class="v">2×</div><div class="l">Target Equity Multiple</div></div>
         <div class="tile"><div class="v">7%</div><div class="l">Preferred Return, Paid Quarterly</div></div>
         <div class="tile"><div class="v">5–7 yrs</div><div class="l">Target Hold Period</div></div>
       </div>
@@ -222,7 +222,7 @@
       <div class="card" id="access">
         <div class="countdown" id="countdown">
           <div class="cd-num"><span id="daysNum">--</span><small id="daysWord">days left</small></div>
-          <div class="cd-text"><span class="live"><span class="dot"></span>Funding closes</span><b>Thursday, Dec. 31, 2026</b></div>
+          <div class="cd-text"><span class="live"><span class="dot"></span>Funding closes</span><b>Sunday, Jan. 31, 2027</b></div>
         </div>
         <p class="reg">506(b) offering for <b>accredited</b> investors and up to<br class="br-desk"> <b>35 non-accredited</b> investors.</p>
         <form id="leadForm" novalidate>
@@ -288,7 +288,7 @@
           <div class="check"><svg width="32" height="32" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <h4>Thank you!</h4>
           <p>Your request has been received. Download the full Corum investor deck below. A member of the BCGK team will be in touch shortly.</p>
-          <a class="btn-dl" href="assets/BCGK%20-%20The%20Corum%20Investment%20Opportunity.pdf" download="BCGK - The Corum Investment Opportunity.pdf">
+          <a class="btn-dl" href="assets/The-Corum-Investment-Opportunity.pdf" download="The Corum - Investment Opportunity.pdf">
             <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Download Investor Deck (PDF)
           </a>
@@ -310,10 +310,10 @@
     </div>
     <ul class="points">
 <!-- HIDDEN: <li class="wide"><div class="v">$425K → $578K</div><div class="l">Projected annual NOI growth (+36%)</div></li> -->
-<!-- HIDDEN: <li class="wide" style="background:var(—blue)"><div class="v">$1.5M</div><div class="l">BCGK co-investing alongside $1.5M of investor equity ($3M total raise)</div></li> -->
+<!-- HIDDEN: <li class="wide" style="background:var(—blue)"><div class="v">$3M</div><div class="l">Total equity raise</div></li> -->
+      <li><div class="v">$6.2M</div><div class="l">Purchase price ($1M reduction from the original $7.1M asking, including seller credits)</div></li>
       <li><div class="v">~95%</div><div class="l">Residential occupancy</div></li>
       <li><div class="v">~20%</div><div class="l">Below-market rents</div></li>
-      <li><div class="v">New</div><div class="l">Roof &amp; electrical upgrades</div></li>
     </ul>
   </div>
 </section>
@@ -376,7 +376,7 @@
 <section class="cta">
   <div class="wrap">
     <h3>Don’t miss your spot in The Corum.</h3>
-    <p>Allocations are first come, first served. Funding closes Thursday, Dec. 31, 2026.</p>
+    <p>Allocations are first come, first served. Funding closes Sunday, Jan. 31, 2027.</p>
     <a href="#access">Register My Interest</a>
   </div>
 </section>
@@ -395,7 +395,7 @@
 <script>
 // Days remaining until funding closes (hidden once the date passes)
 (function () {
-  var close = new Date(2026, 11, 31, 23, 59, 59);
+  var close = new Date(2027, 0, 31, 23, 59, 59);
   var days = Math.ceil((close - new Date()) / 86400000);
   var box = document.getElementById('countdown');
   if (days > 0) {
